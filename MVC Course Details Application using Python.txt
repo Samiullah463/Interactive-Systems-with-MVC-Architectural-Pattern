@@ -1,0 +1,189 @@
+class CourseModel:
+
+    def __init__(self):
+
+        self.courses = []
+
+    def add_course(self, course_name, course_code, teacher):
+
+        course = {
+            "course_name": course_name,
+            "course_code": course_code,
+            "teacher": teacher
+        }
+
+        self.courses.append(course)
+
+    def get_all_courses(self):
+
+        return self.courses
+
+    def search_course(self, course_code):
+
+        for course in self.courses:
+
+            if course["course_code"].lower() == course_code.lower():
+
+                return course
+
+        return None
+
+    def delete_course(self, course_code):
+
+        for course in self.courses:
+
+            if course["course_code"].lower() == course_code.lower():
+
+                self.courses.remove(course)
+
+                return True
+
+        return False
+
+
+class CourseView:
+
+    def show_menu(self):
+
+        print("\n========== UNIVERSITY COURSES SYSTEM ==========")
+        print("1. Add Course")
+        print("2. View All Courses")
+        print("3. Search Course")
+        print("4. Delete Course")
+        print("5. Exit")
+
+    def get_course_details(self):
+
+        course_name = input("Enter Course Name : ")
+        course_code = input("Enter Course Code : ")
+        teacher = input("Enter Teacher Name : ")
+
+        return course_name, course_code, teacher
+
+    def get_course_code(self):
+
+        return input("Enter Course Code : ")
+
+    def display_course(self, course):
+
+        if course:
+
+            print("\nCourse Found")
+            print(f"Course Name : {course['course_name']}")
+            print(f"Course Code : {course['course_code']}")
+            print(f"Teacher     : {course['teacher']}")
+
+        else:
+
+            print("\nCourse not found!")
+
+    def display_all_courses(self, courses):
+
+        if not courses:
+
+            print("\nNo Courses Available!")
+            return
+
+        print("\n========== COURSE LIST ==========\n")
+
+        for index, course in enumerate(courses, start=1):
+
+            print(f"{index}. Course Name : {course['course_name']}")
+            print(f"   Course Code : {course['course_code']}")
+            print(f"   Teacher     : {course['teacher']}")
+            print("-----------------------------------")
+
+    def show_message(self, message):
+
+        print(message)
+
+
+class CourseController:
+
+    def __init__(self):
+
+        self.model = CourseModel()
+
+        self.view = CourseView()
+
+    def run(self):
+
+        while True:
+
+            self.view.show_menu()
+
+            choice = input("\nEnter Your Choice : ")
+
+            if choice == "1":
+
+                self.add_course()
+
+            elif choice == "2":
+
+                self.view_courses()
+
+            elif choice == "3":
+
+                self.search_course()
+
+            elif choice == "4":
+
+                self.delete_course()
+
+            elif choice == "5":
+
+                self.view.show_message("\nExiting Application...")
+
+                break
+
+            else:
+
+                self.view.show_message("\nInvalid Choice!")
+
+    def add_course(self):
+
+        course_name, course_code, teacher = self.view.get_course_details()
+
+        self.model.add_course(course_name, course_code, teacher)
+
+        self.view.show_message("\nCourse Added Successfully!")
+
+    def view_courses(self):
+
+        courses = self.model.get_all_courses()
+
+        self.view.display_all_courses(courses)
+
+    def search_course(self):
+
+        course_code = self.view.get_course_code()
+
+        course = self.model.search_course(course_code)
+
+        self.view.display_course(course)
+
+    def delete_course(self):
+
+        course_code = self.view.get_course_code()
+
+        result = self.model.delete_course(course_code)
+
+        if result:
+
+            self.view.show_message("\nCourse Deleted Successfully!")
+
+        else:
+
+            self.view.show_message("\nCourse Not Found!")
+
+
+def main():
+
+    app = CourseController()
+
+    app.run()
+
+
+if __name__ == "__main__":
+
+    main()

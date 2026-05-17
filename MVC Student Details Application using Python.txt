@@ -1,0 +1,189 @@
+class StudentModel:
+
+    def __init__(self):
+
+        self.students = []
+
+    def add_student(self, name, roll_no, department):
+
+        student = {
+            "name": name,
+            "roll_no": roll_no,
+            "department": department
+        }
+
+        self.students.append(student)
+
+    def get_all_students(self):
+
+        return self.students
+
+    def search_student(self, roll_no):
+
+        for student in self.students:
+
+            if student["roll_no"] == roll_no:
+
+                return student
+
+        return None
+
+    def delete_student(self, roll_no):
+
+        for student in self.students:
+
+            if student["roll_no"] == roll_no:
+
+                self.students.remove(student)
+
+                return True
+
+        return False
+
+
+class StudentView:
+
+    def show_menu(self):
+
+        print("\n========== STUDENT MANAGEMENT SYSTEM ==========")
+        print("1. Add Student")
+        print("2. View All Students")
+        print("3. Search Student")
+        print("4. Delete Student")
+        print("5. Exit")
+
+    def get_student_details(self):
+
+        name = input("Enter Student Name : ")
+        roll_no = input("Enter Roll Number  : ")
+        department = input("Enter Department  : ")
+
+        return name, roll_no, department
+
+    def get_roll_no(self):
+
+        return input("Enter Roll Number : ")
+
+    def display_student(self, student):
+
+        if student:
+
+            print("\nStudent Found")
+            print(f"Name       : {student['name']}")
+            print(f"Roll No    : {student['roll_no']}")
+            print(f"Department : {student['department']}")
+
+        else:
+
+            print("\nStudent not found!")
+
+    def display_all_students(self, students):
+
+        if not students:
+
+            print("\nNo Students Available!")
+            return
+
+        print("\n========== STUDENT LIST ==========\n")
+
+        for index, student in enumerate(students, start=1):
+
+            print(f"{index}. Name       : {student['name']}")
+            print(f"   Roll No    : {student['roll_no']}")
+            print(f"   Department : {student['department']}")
+            print("-----------------------------------")
+
+    def show_message(self, message):
+
+        print(message)
+
+
+class StudentController:
+
+    def __init__(self):
+
+        self.model = StudentModel()
+
+        self.view = StudentView()
+
+    def run(self):
+
+        while True:
+
+            self.view.show_menu()
+
+            choice = input("\nEnter Your Choice : ")
+
+            if choice == "1":
+
+                self.add_student()
+
+            elif choice == "2":
+
+                self.view_students()
+
+            elif choice == "3":
+
+                self.search_student()
+
+            elif choice == "4":
+
+                self.delete_student()
+
+            elif choice == "5":
+
+                self.view.show_message("\nExiting Application...")
+
+                break
+
+            else:
+
+                self.view.show_message("\nInvalid Choice!")
+
+    def add_student(self):
+
+        name, roll_no, department = self.view.get_student_details()
+
+        self.model.add_student(name, roll_no, department)
+
+        self.view.show_message("\nStudent Added Successfully!")
+
+    def view_students(self):
+
+        students = self.model.get_all_students()
+
+        self.view.display_all_students(students)
+
+    def search_student(self):
+
+        roll_no = self.view.get_roll_no()
+
+        student = self.model.search_student(roll_no)
+
+        self.view.display_student(student)
+
+    def delete_student(self):
+
+        roll_no = self.view.get_roll_no()
+
+        result = self.model.delete_student(roll_no)
+
+        if result:
+
+            self.view.show_message("\nStudent Deleted Successfully!")
+
+        else:
+
+            self.view.show_message("\nStudent Not Found!")
+
+
+def main():
+
+    app = StudentController()
+
+    app.run()
+
+
+if __name__ == "__main__":
+
+    main()

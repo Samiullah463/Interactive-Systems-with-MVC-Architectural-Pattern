@@ -1,0 +1,244 @@
+# model.py
+
+class SmartPhoneModel:
+
+    def __init__(self):
+
+        # Smartphone database
+        self.smartphones = []
+
+    # Add smartphone
+    def add_phone(self, brand, model, price):
+
+        phone = {
+            "brand": brand,
+            "model": model,
+            "price": price
+        }
+
+        self.smartphones.append(phone)
+
+    # Get all smartphones
+    def get_all_phones(self):
+        return self.smartphones
+
+    # Search smartphone
+    def search_phone(self, model_name):
+
+        for phone in self.smartphones:
+
+            if phone["model"].lower() == model_name.lower():
+                return phone
+
+        return None
+
+    # Delete smartphone
+    def delete_phone(self, model_name):
+
+        for phone in self.smartphones:
+
+            if phone["model"].lower() == model_name.lower():
+
+                self.smartphones.remove(phone)
+
+                return True
+
+        return False
+2. View File (view.py)
+
+The View handles user interaction and display.
+
+# view.py
+
+class SmartPhoneView:
+
+    # Display menu
+    def show_menu(self):
+
+        print("\n========== SMART PHONE APPLICATION ==========")
+        print("1. Add Smart Phone")
+        print("2. View All Smart Phones")
+        print("3. Search Smart Phone")
+        print("4. Delete Smart Phone")
+        print("5. Exit")
+
+    # Get phone details
+    def get_phone_details(self):
+
+        brand = input("Enter Brand Name : ")
+        model = input("Enter Model Name : ")
+        price = input("Enter Price       : ")
+
+        return brand, model, price
+
+    # Get model name
+    def get_model_name(self):
+
+        return input("Enter Model Name : ")
+
+    # Display one smartphone
+    def display_phone(self, phone):
+
+        if phone:
+
+            print("\nSmart Phone Found")
+            print(f"Brand : {phone['brand']}")
+            print(f"Model : {phone['model']}")
+            print(f"Price : {phone['price']}")
+
+        else:
+            print("\nSmart Phone not found!")
+
+    # Display all smartphones
+    def display_all_phones(self, phones):
+
+        if not phones:
+
+            print("\nNo Smart Phones Available!")
+            return
+
+        print("\n========== SMART PHONE LIST ==========\n")
+
+        for index, phone in enumerate(phones, start=1):
+
+            print(f"{index}. Brand : {phone['brand']}")
+            print(f"   Model : {phone['model']}")
+            print(f"   Price : {phone['price']}")
+            print("-----------------------------------")
+
+    # Display messages
+    def show_message(self, message):
+
+        print(message)
+3. Controller File (controller.py)
+
+The Controller connects the Model and View.
+
+# controller.py
+
+from model import SmartPhoneModel
+from view import SmartPhoneView
+
+
+class SmartPhoneController:
+
+    def __init__(self):
+
+        self.model = SmartPhoneModel()
+
+        self.view = SmartPhoneView()
+
+    # Main application loop
+    def run(self):
+
+        while True:
+
+            self.view.show_menu()
+
+            choice = input("\nEnter Your Choice : ")
+
+            if choice == "1":
+                self.add_phone()
+
+            elif choice == "2":
+                self.view_phones()
+
+            elif choice == "3":
+                self.search_phone()
+
+            elif choice == "4":
+                self.delete_phone()
+
+            elif choice == "5":
+
+                self.view.show_message("\nExiting Application...")
+
+                break
+
+            else:
+
+                self.view.show_message("\nInvalid Choice!")
+
+    # Add smartphone
+    def add_phone(self):
+
+        brand, model, price = self.view.get_phone_details()
+
+        self.model.add_phone(brand, model, price)
+
+        self.view.show_message("\nSmart Phone Added Successfully!")
+
+    # View all smartphones
+    def view_phones(self):
+
+        phones = self.model.get_all_phones()
+
+        self.view.display_all_phones(phones)
+
+    # Search smartphone
+    def search_phone(self):
+
+        model_name = self.view.get_model_name()
+
+        phone = self.model.search_phone(model_name)
+
+        self.view.display_phone(phone)
+
+    # Delete smartphone
+    def delete_phone(self):
+
+        model_name = self.view.get_model_name()
+
+        result = self.model.delete_phone(model_name)
+
+        if result:
+
+            self.view.show_message("\nSmart Phone Deleted Successfully!")
+
+        else:
+
+            self.view.show_message("\nSmart Phone Not Found!")
+4. Main File (main.py)
+
+Starts the application.
+
+# main.py
+
+from controller import SmartPhoneController
+
+
+def main():
+
+    app = SmartPhoneController()
+
+    app.run()
+
+
+if __name__ == "__main__":
+
+    main()
+
+
+#How to Run the Application
+Step 1
+
+Create a folder:
+
+smartphone_app
+Step 2
+
+Create these files:
+
+model.py
+view.py
+controller.py
+main.py
+Step 3
+
+Copy the corresponding code into each file.
+
+Step 4
+
+Run the program:
+
+python main.py
